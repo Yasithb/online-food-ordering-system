@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<SOAP-ENV:Envelope xmlns:SOAP-ENV="http://schemas.xmlsoap.org/soap/envelope/" xmlns:ns1="urn:online-food-ordering">
+  <SOAP-ENV:Body>
+    <ns1:getFoodByIdResponse>
+      <return>
+        <id>1</id>
+        <categoryId>1</categoryId>
+        <categoryName>Rice and Biryani</categoryName>
+        <name>Chicken Fried Rice</name>
+        <description>Wok-fried basmati rice with tender chicken, egg, carrot, leeks and a dash of soy sauce.</description>
+        <price>950.00</price>
+        <image>images/foods/chicken-fried-rice.svg</image>
+        <availability>true</availability>
+        <totalSold>4</totalSold>
+      </return>
+    </ns1:getFoodByIdResponse>
+  </SOAP-ENV:Body>
+</SOAP-ENV:Envelope>

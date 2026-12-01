@@ -3,23 +3,26 @@
 namespace Database\Seeders;
 
 use App\Models\User;
-use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 
 class DatabaseSeeder extends Seeder
 {
-    use WithoutModelEvents;
-
-    /**
-     * Seed the application's database.
-     */
     public function run(): void
     {
-        // User::factory(10)->create();
+        // Development administrator (credentials come from .env, see config/foodhub.php).
+        User::updateOrCreate(
+            ['email' => config('foodhub.admin.email')],
+            [
+                'name' => config('foodhub.admin.name'),
+                'phone' => '0112345678',
+                'password' => config('foodhub.admin.password'),
+                'role' => User::ROLE_ADMIN,
+            ]
+        );
 
-        User::factory()->create([
-            'name' => 'Test User',
-            'email' => 'test@example.com',
+        $this->call([
+            MenuSeeder::class,
+            DemoDataSeeder::class,
         ]);
     }
 }

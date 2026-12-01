@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<SOAP-ENV:Envelope xmlns:SOAP-ENV="http://schemas.xmlsoap.org/soap/envelope/"
+                   xmlns:ns1="urn:online-food-ordering">
+  <SOAP-ENV:Body>
+    <ns1:getFoodById>
+      <foodId>1</foodId>
+    </ns1:getFoodById>
+  </SOAP-ENV:Body>
+</SOAP-ENV:Envelope>

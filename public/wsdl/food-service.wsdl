@@ -1,0 +1,861 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<definitions xmlns="http://schemas.xmlsoap.org/wsdl/" xmlns:tns="urn:online-food-ordering" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:xsd="http://www.w3.org/2001/XMLSchema" name="FoodOrderingService" targetNamespace="urn:online-food-ordering">
+  <documentation>Online Food Ordering System - SOAP 1.1 web service (rpc/literal). Generated from App\Services\Soap\Contract\ServiceContract; do not edit by hand.</documentation>
+  <types>
+    <xsd:schema targetNamespace="urn:online-food-ordering">
+      <xsd:complexType name="AuthHeader">
+        <xsd:sequence>
+          <xsd:element name="apiKey" type="xsd:string"/>
+          <xsd:element name="actingUserId" type="xsd:int" minOccurs="0" nillable="true"/>
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:complexType name="Category">
+        <xsd:sequence>
+          <xsd:element name="id" type="xsd:int"/>
+          <xsd:element name="categoryName" type="xsd:string"/>
+          <xsd:element name="description" type="xsd:string" minOccurs="0" nillable="true"/>
+          <xsd:element name="foodCount" type="xsd:int"/>
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:complexType name="CategoryData">
+        <xsd:sequence>
+          <xsd:element name="id" type="xsd:int" minOccurs="0" nillable="true"/>
+          <xsd:element name="categoryName" type="xsd:string"/>
+          <xsd:element name="description" type="xsd:string" minOccurs="0" nillable="true"/>
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:complexType name="FoodItem">
+        <xsd:sequence>
+          <xsd:element name="id" type="xsd:int"/>
+          <xsd:element name="categoryId" type="xsd:int" minOccurs="0" nillable="true"/>
+          <xsd:element name="categoryName" type="xsd:string" minOccurs="0" nillable="true"/>
+          <xsd:element name="name" type="xsd:string"/>
+          <xsd:element name="description" type="xsd:string" minOccurs="0" nillable="true"/>
+          <xsd:element name="price" type="xsd:decimal"/>
+          <xsd:element name="image" type="xsd:string" minOccurs="0" nillable="true"/>
+          <xsd:element name="availability" type="xsd:boolean"/>
+          <xsd:element name="totalSold" type="xsd:int"/>
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:complexType name="FoodData">
+        <xsd:sequence>
+          <xsd:element name="id" type="xsd:int" minOccurs="0" nillable="true"/>
+          <xsd:element name="categoryId" type="xsd:int"/>
+          <xsd:element name="name" type="xsd:string"/>
+          <xsd:element name="description" type="xsd:string" minOccurs="0" nillable="true"/>
+          <xsd:element name="price" type="xsd:decimal"/>
+          <xsd:element name="image" type="xsd:string" minOccurs="0" nillable="true"/>
+          <xsd:element name="availability" type="xsd:boolean"/>
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:complexType name="Customer">
+        <xsd:sequence>
+          <xsd:element name="id" type="xsd:int"/>
+          <xsd:element name="name" type="xsd:string"/>
+          <xsd:element name="email" type="xsd:string"/>
+          <xsd:element name="phone" type="xsd:string" minOccurs="0" nillable="true"/>
+          <xsd:element name="role" type="xsd:string"/>
+          <xsd:element name="registeredAt" type="xsd:dateTime"/>
+          <xsd:element name="orderCount" type="xsd:int" minOccurs="0" nillable="true"/>
+          <xsd:element name="totalSpent" type="xsd:decimal" minOccurs="0" nillable="true"/>
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:complexType name="CustomerData">
+        <xsd:sequence>
+          <xsd:element name="name" type="xsd:string"/>
+          <xsd:element name="email" type="xsd:string"/>
+          <xsd:element name="phone" type="xsd:string"/>
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:complexType name="CartItem">
+        <xsd:sequence>
+          <xsd:element name="foodId" type="xsd:int"/>
+          <xsd:element name="name" type="xsd:string"/>
+          <xsd:element name="image" type="xsd:string" minOccurs="0" nillable="true"/>
+          <xsd:element name="categoryName" type="xsd:string" minOccurs="0" nillable="true"/>
+          <xsd:element name="unitPrice" type="xsd:decimal"/>
+          <xsd:element name="quantity" type="xsd:int"/>
+          <xsd:element name="subtotal" type="xsd:decimal"/>
+          <xsd:element name="availability" type="xsd:boolean"/>
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:complexType name="Cart">
+        <xsd:sequence>
+          <xsd:element name="customerId" type="xsd:int"/>
+          <xsd:element name="items" type="tns:CartItemArray"/>
+          <xsd:element name="itemCount" type="xsd:int"/>
+          <xsd:element name="total" type="xsd:decimal"/>
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:complexType name="OrderItem">
+        <xsd:sequence>
+          <xsd:element name="foodId" type="xsd:int"/>
+          <xsd:element name="name" type="xsd:string"/>
+          <xsd:element name="image" type="xsd:string" minOccurs="0" nillable="true"/>
+          <xsd:element name="quantity" type="xsd:int"/>
+          <xsd:element name="unitPrice" type="xsd:decimal"/>
+          <xsd:element name="subtotal" type="xsd:decimal"/>
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:complexType name="Order">
+        <xsd:sequence>
+          <xsd:element name="id" type="xsd:int"/>
+          <xsd:element name="orderNumber" type="xsd:string"/>
+          <xsd:element name="customerId" type="xsd:int"/>
+          <xsd:element name="customerName" type="xsd:string"/>
+          <xsd:element name="customerEmail" type="xsd:string"/>
+          <xsd:element name="totalAmount" type="xsd:decimal"/>
+          <xsd:element name="deliveryAddress" type="xsd:string"/>
+          <xsd:element name="contactPhone" type="xsd:string"/>
+          <xsd:element name="paymentMethod" type="xsd:string"/>
+          <xsd:element name="paymentStatus" type="xsd:string"/>
+          <xsd:element name="orderStatus" type="xsd:string"/>
+          <xsd:element name="orderDate" type="xsd:dateTime"/>
+          <xsd:element name="itemCount" type="xsd:int"/>
+          <xsd:element name="items" type="tns:OrderItemArray"/>
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:complexType name="OrderFilter">
+        <xsd:sequence>
+          <xsd:element name="status" type="xsd:string" minOccurs="0" nillable="true"/>
+          <xsd:element name="dateFrom" type="xsd:string" minOccurs="0" nillable="true"/>
+          <xsd:element name="dateTo" type="xsd:string" minOccurs="0" nillable="true"/>
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:complexType name="OperationResult">
+        <xsd:sequence>
+          <xsd:element name="success" type="xsd:boolean"/>
+          <xsd:element name="message" type="xsd:string"/>
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:complexType name="StatusCount">
+        <xsd:sequence>
+          <xsd:element name="status" type="xsd:string"/>
+          <xsd:element name="count" type="xsd:int"/>
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:complexType name="PopularFood">
+        <xsd:sequence>
+          <xsd:element name="foodId" type="xsd:int"/>
+          <xsd:element name="name" type="xsd:string"/>
+          <xsd:element name="quantitySold" type="xsd:int"/>
+          <xsd:element name="revenue" type="xsd:decimal"/>
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:complexType name="DailySales">
+        <xsd:sequence>
+          <xsd:element name="date" type="xsd:date"/>
+          <xsd:element name="orderCount" type="xsd:int"/>
+          <xsd:element name="sales" type="xsd:decimal"/>
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:complexType name="DashboardStatistics">
+        <xsd:sequence>
+          <xsd:element name="totalCustomers" type="xsd:int"/>
+          <xsd:element name="totalFoodItems" type="xsd:int"/>
+          <xsd:element name="totalOrders" type="xsd:int"/>
+          <xsd:element name="totalSales" type="xsd:decimal"/>
+          <xsd:element name="pendingOrders" type="xsd:int"/>
+          <xsd:element name="todayOrders" type="xsd:int"/>
+          <xsd:element name="todaySales" type="xsd:decimal"/>
+          <xsd:element name="statusSummary" type="tns:StatusCountArray"/>
+          <xsd:element name="popularFoods" type="tns:PopularFoodArray"/>
+          <xsd:element name="recentOrders" type="tns:OrderArray"/>
+          <xsd:element name="dailySales" type="tns:DailySalesArray"/>
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:complexType name="SalesReport">
+        <xsd:sequence>
+          <xsd:element name="dateFrom" type="xsd:date"/>
+          <xsd:element name="dateTo" type="xsd:date"/>
+          <xsd:element name="totalOrders" type="xsd:int"/>
+          <xsd:element name="completedOrders" type="xsd:int"/>
+          <xsd:element name="cancelledOrders" type="xsd:int"/>
+          <xsd:element name="totalSales" type="xsd:decimal"/>
+          <xsd:element name="averageOrderValue" type="xsd:decimal"/>
+          <xsd:element name="statusSummary" type="tns:StatusCountArray"/>
+          <xsd:element name="popularFoods" type="tns:PopularFoodArray"/>
+          <xsd:element name="dailySales" type="tns:DailySalesArray"/>
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:complexType name="CartItemArray">
+        <xsd:sequence>
+          <xsd:element name="item" type="tns:CartItem" minOccurs="0" maxOccurs="unbounded"/>
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:complexType name="OrderItemArray">
+        <xsd:sequence>
+          <xsd:element name="item" type="tns:OrderItem" minOccurs="0" maxOccurs="unbounded"/>
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:complexType name="StatusCountArray">
+        <xsd:sequence>
+          <xsd:element name="item" type="tns:StatusCount" minOccurs="0" maxOccurs="unbounded"/>
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:complexType name="PopularFoodArray">
+        <xsd:sequence>
+          <xsd:element name="item" type="tns:PopularFood" minOccurs="0" maxOccurs="unbounded"/>
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:complexType name="OrderArray">
+        <xsd:sequence>
+          <xsd:element name="item" type="tns:Order" minOccurs="0" maxOccurs="unbounded"/>
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:complexType name="DailySalesArray">
+        <xsd:sequence>
+          <xsd:element name="item" type="tns:DailySales" minOccurs="0" maxOccurs="unbounded"/>
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:complexType name="FoodItemArray">
+        <xsd:sequence>
+          <xsd:element name="item" type="tns:FoodItem" minOccurs="0" maxOccurs="unbounded"/>
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:complexType name="CategoryArray">
+        <xsd:sequence>
+          <xsd:element name="item" type="tns:Category" minOccurs="0" maxOccurs="unbounded"/>
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:complexType name="CustomerArray">
+        <xsd:sequence>
+          <xsd:element name="item" type="tns:Customer" minOccurs="0" maxOccurs="unbounded"/>
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:element name="AuthHeader" type="tns:AuthHeader"/>
+    </xsd:schema>
+  </types>
+  <message name="AuthHeader">
+    <part name="AuthHeader" element="tns:AuthHeader"/>
+  </message>
+  <message name="getFoodItemsRequest"/>
+  <message name="getFoodItemsResponse">
+    <part name="return" type="tns:FoodItemArray"/>
+  </message>
+  <message name="getFoodByIdRequest">
+    <part name="foodId" type="xsd:int"/>
+  </message>
+  <message name="getFoodByIdResponse">
+    <part name="return" type="tns:FoodItem"/>
+  </message>
+  <message name="getFoodByCategoryRequest">
+    <part name="categoryId" type="xsd:int"/>
+  </message>
+  <message name="getFoodByCategoryResponse">
+    <part name="return" type="tns:FoodItemArray"/>
+  </message>
+  <message name="searchFoodRequest">
+    <part name="keyword" type="xsd:string"/>
+  </message>
+  <message name="searchFoodResponse">
+    <part name="return" type="tns:FoodItemArray"/>
+  </message>
+  <message name="getCategoriesRequest"/>
+  <message name="getCategoriesResponse">
+    <part name="return" type="tns:CategoryArray"/>
+  </message>
+  <message name="registerCustomerRequest">
+    <part name="name" type="xsd:string"/>
+    <part name="email" type="xsd:string"/>
+    <part name="phone" type="xsd:string"/>
+    <part name="password" type="xsd:string"/>
+  </message>
+  <message name="registerCustomerResponse">
+    <part name="return" type="tns:Customer"/>
+  </message>
+  <message name="loginCustomerRequest">
+    <part name="email" type="xsd:string"/>
+    <part name="password" type="xsd:string"/>
+  </message>
+  <message name="loginCustomerResponse">
+    <part name="return" type="tns:Customer"/>
+  </message>
+  <message name="getCustomerProfileRequest">
+    <part name="customerId" type="xsd:int"/>
+  </message>
+  <message name="getCustomerProfileResponse">
+    <part name="return" type="tns:Customer"/>
+  </message>
+  <message name="updateCustomerProfileRequest">
+    <part name="customerId" type="xsd:int"/>
+    <part name="customerData" type="tns:CustomerData"/>
+  </message>
+  <message name="updateCustomerProfileResponse">
+    <part name="return" type="tns:Customer"/>
+  </message>
+  <message name="changeCustomerPasswordRequest">
+    <part name="customerId" type="xsd:int"/>
+    <part name="currentPassword" type="xsd:string"/>
+    <part name="newPassword" type="xsd:string"/>
+  </message>
+  <message name="changeCustomerPasswordResponse">
+    <part name="return" type="tns:OperationResult"/>
+  </message>
+  <message name="getCartRequest">
+    <part name="customerId" type="xsd:int"/>
+  </message>
+  <message name="getCartResponse">
+    <part name="return" type="tns:Cart"/>
+  </message>
+  <message name="addToCartRequest">
+    <part name="customerId" type="xsd:int"/>
+    <part name="foodId" type="xsd:int"/>
+    <part name="quantity" type="xsd:int"/>
+  </message>
+  <message name="addToCartResponse">
+    <part name="return" type="tns:Cart"/>
+  </message>
+  <message name="updateCartItemRequest">
+    <part name="customerId" type="xsd:int"/>
+    <part name="foodId" type="xsd:int"/>
+    <part name="quantity" type="xsd:int"/>
+  </message>
+  <message name="updateCartItemResponse">
+    <part name="return" type="tns:Cart"/>
+  </message>
+  <message name="removeFromCartRequest">
+    <part name="customerId" type="xsd:int"/>
+    <part name="foodId" type="xsd:int"/>
+  </message>
+  <message name="removeFromCartResponse">
+    <part name="return" type="tns:Cart"/>
+  </message>
+  <message name="clearCartRequest">
+    <part name="customerId" type="xsd:int"/>
+  </message>
+  <message name="clearCartResponse">
+    <part name="return" type="tns:Cart"/>
+  </message>
+  <message name="placeOrderRequest">
+    <part name="customerId" type="xsd:int"/>
+    <part name="deliveryAddress" type="xsd:string"/>
+    <part name="contactPhone" type="xsd:string"/>
+    <part name="paymentMethod" type="xsd:string"/>
+  </message>
+  <message name="placeOrderResponse">
+    <part name="return" type="tns:Order"/>
+  </message>
+  <message name="getCustomerOrdersRequest">
+    <part name="customerId" type="xsd:int"/>
+  </message>
+  <message name="getCustomerOrdersResponse">
+    <part name="return" type="tns:OrderArray"/>
+  </message>
+  <message name="getOrderDetailsRequest">
+    <part name="orderId" type="xsd:int"/>
+  </message>
+  <message name="getOrderDetailsResponse">
+    <part name="return" type="tns:Order"/>
+  </message>
+  <message name="updateOrderStatusRequest">
+    <part name="orderId" type="xsd:int"/>
+    <part name="status" type="xsd:string"/>
+  </message>
+  <message name="updateOrderStatusResponse">
+    <part name="return" type="tns:Order"/>
+  </message>
+  <message name="getAllOrdersRequest">
+    <part name="filter" type="tns:OrderFilter"/>
+  </message>
+  <message name="getAllOrdersResponse">
+    <part name="return" type="tns:OrderArray"/>
+  </message>
+  <message name="addFoodItemRequest">
+    <part name="foodData" type="tns:FoodData"/>
+  </message>
+  <message name="addFoodItemResponse">
+    <part name="return" type="tns:FoodItem"/>
+  </message>
+  <message name="updateFoodItemRequest">
+    <part name="foodData" type="tns:FoodData"/>
+  </message>
+  <message name="updateFoodItemResponse">
+    <part name="return" type="tns:FoodItem"/>
+  </message>
+  <message name="deleteFoodItemRequest">
+    <part name="foodId" type="xsd:int"/>
+  </message>
+  <message name="deleteFoodItemResponse">
+    <part name="return" type="tns:OperationResult"/>
+  </message>
+  <message name="addCategoryRequest">
+    <part name="categoryData" type="tns:CategoryData"/>
+  </message>
+  <message name="addCategoryResponse">
+    <part name="return" type="tns:Category"/>
+  </message>
+  <message name="updateCategoryRequest">
+    <part name="categoryData" type="tns:CategoryData"/>
+  </message>
+  <message name="updateCategoryResponse">
+    <part name="return" type="tns:Category"/>
+  </message>
+  <message name="deleteCategoryRequest">
+    <part name="categoryId" type="xsd:int"/>
+  </message>
+  <message name="deleteCategoryResponse">
+    <part name="return" type="tns:OperationResult"/>
+  </message>
+  <message name="getAllCustomersRequest"/>
+  <message name="getAllCustomersResponse">
+    <part name="return" type="tns:CustomerArray"/>
+  </message>
+  <message name="getDashboardStatisticsRequest"/>
+  <message name="getDashboardStatisticsResponse">
+    <part name="return" type="tns:DashboardStatistics"/>
+  </message>
+  <message name="getSalesReportRequest">
+    <part name="dateFrom" type="xsd:string"/>
+    <part name="dateTo" type="xsd:string"/>
+  </message>
+  <message name="getSalesReportResponse">
+    <part name="return" type="tns:SalesReport"/>
+  </message>
+  <portType name="FoodOrderingPortType">
+    <operation name="getFoodItems">
+      <documentation>Returns every food item on the menu. (Access: public)</documentation>
+      <input message="tns:getFoodItemsRequest"/>
+      <output message="tns:getFoodItemsResponse"/>
+    </operation>
+    <operation name="getFoodById">
+      <documentation>Returns one food item by its ID. (Access: public)</documentation>
+      <input message="tns:getFoodByIdRequest"/>
+      <output message="tns:getFoodByIdResponse"/>
+    </operation>
+    <operation name="getFoodByCategory">
+      <documentation>Returns the food items that belong to a category. (Access: public)</documentation>
+      <input message="tns:getFoodByCategoryRequest"/>
+      <output message="tns:getFoodByCategoryResponse"/>
+    </operation>
+    <operation name="searchFood">
+      <documentation>Searches food items by name or description. (Access: public)</documentation>
+      <input message="tns:searchFoodRequest"/>
+      <output message="tns:searchFoodResponse"/>
+    </operation>
+    <operation name="getCategories">
+      <documentation>Returns all food categories. (Access: public)</documentation>
+      <input message="tns:getCategoriesRequest"/>
+      <output message="tns:getCategoriesResponse"/>
+    </operation>
+    <operation name="registerCustomer">
+      <documentation>Creates a new customer account. (Access: client)</documentation>
+      <input message="tns:registerCustomerRequest"/>
+      <output message="tns:registerCustomerResponse"/>
+    </operation>
+    <operation name="loginCustomer">
+      <documentation>Verifies an email/password pair and returns the account (never the password). (Access: client)</documentation>
+      <input message="tns:loginCustomerRequest"/>
+      <output message="tns:loginCustomerResponse"/>
+    </operation>
+    <operation name="getCustomerProfile">
+      <documentation>Returns the profile of a customer. (Access: customer)</documentation>
+      <input message="tns:getCustomerProfileRequest"/>
+      <output message="tns:getCustomerProfileResponse"/>
+    </operation>
+    <operation name="updateCustomerProfile">
+      <documentation>Updates the name, email and phone of a customer. (Access: customer)</documentation>
+      <input message="tns:updateCustomerProfileRequest"/>
+      <output message="tns:updateCustomerProfileResponse"/>
+    </operation>
+    <operation name="changeCustomerPassword">
+      <documentation>Changes the password after verifying the current one. (Access: customer)</documentation>
+      <input message="tns:changeCustomerPasswordRequest"/>
+      <output message="tns:changeCustomerPasswordResponse"/>
+    </operation>
+    <operation name="getCart">
+      <documentation>Returns the shopping cart of a customer with server-calculated totals. (Access: customer)</documentation>
+      <input message="tns:getCartRequest"/>
+      <output message="tns:getCartResponse"/>
+    </operation>
+    <operation name="addToCart">
+      <documentation>Adds a quantity of a food item to the cart. (Access: customer)</documentation>
+      <input message="tns:addToCartRequest"/>
+      <output message="tns:addToCartResponse"/>
+    </operation>
+    <operation name="updateCartItem">
+      <documentation>Sets the quantity of a food item already in the cart. (Access: customer)</documentation>
+      <input message="tns:updateCartItemRequest"/>
+      <output message="tns:updateCartItemResponse"/>
+    </operation>
+    <operation name="removeFromCart">
+      <documentation>Removes a food item from the cart. (Access: customer)</documentation>
+      <input message="tns:removeFromCartRequest"/>
+      <output message="tns:removeFromCartResponse"/>
+    </operation>
+    <operation name="clearCart">
+      <documentation>Removes every item from the cart. (Access: customer)</documentation>
+      <input message="tns:clearCartRequest"/>
+      <output message="tns:clearCartResponse"/>
+    </operation>
+    <operation name="placeOrder">
+      <documentation>Creates an order from the cart inside a database transaction. (Access: customer)</documentation>
+      <input message="tns:placeOrderRequest"/>
+      <output message="tns:placeOrderResponse"/>
+    </operation>
+    <operation name="getCustomerOrders">
+      <documentation>Returns the orders of a customer, newest first (without line items). (Access: customer)</documentation>
+      <input message="tns:getCustomerOrdersRequest"/>
+      <output message="tns:getCustomerOrdersResponse"/>
+    </operation>
+    <operation name="getOrderDetails">
+      <documentation>Returns one order including its line items. (Access: customer)</documentation>
+      <input message="tns:getOrderDetailsRequest"/>
+      <output message="tns:getOrderDetailsResponse"/>
+    </operation>
+    <operation name="updateOrderStatus">
+      <documentation>Moves an order to a new status. Administrators may make any valid transition; a customer may only cancel their own pending order. (Access: customer)</documentation>
+      <input message="tns:updateOrderStatusRequest"/>
+      <output message="tns:updateOrderStatusResponse"/>
+    </operation>
+    <operation name="getAllOrders">
+      <documentation>Returns all orders, optionally filtered by status and date range (without line items). (Access: admin)</documentation>
+      <input message="tns:getAllOrdersRequest"/>
+      <output message="tns:getAllOrdersResponse"/>
+    </operation>
+    <operation name="addFoodItem">
+      <documentation>Adds a food item to the menu. (Access: admin)</documentation>
+      <input message="tns:addFoodItemRequest"/>
+      <output message="tns:addFoodItemResponse"/>
+    </operation>
+    <operation name="updateFoodItem">
+      <documentation>Updates the food item identified by foodData.id. (Access: admin)</documentation>
+      <input message="tns:updateFoodItemRequest"/>
+      <output message="tns:updateFoodItemResponse"/>
+    </operation>
+    <operation name="deleteFoodItem">
+      <documentation>Removes a food item from the menu (order history is preserved). (Access: admin)</documentation>
+      <input message="tns:deleteFoodItemRequest"/>
+      <output message="tns:deleteFoodItemResponse"/>
+    </operation>
+    <operation name="addCategory">
+      <documentation>Adds a food category. (Access: admin)</documentation>
+      <input message="tns:addCategoryRequest"/>
+      <output message="tns:addCategoryResponse"/>
+    </operation>
+    <operation name="updateCategory">
+      <documentation>Updates the category identified by categoryData.id. (Access: admin)</documentation>
+      <input message="tns:updateCategoryRequest"/>
+      <output message="tns:updateCategoryResponse"/>
+    </operation>
+    <operation name="deleteCategory">
+      <documentation>Deletes a category that has no food items. (Access: admin)</documentation>
+      <input message="tns:deleteCategoryRequest"/>
+      <output message="tns:deleteCategoryResponse"/>
+    </operation>
+    <operation name="getAllCustomers">
+      <documentation>Returns all customer accounts (never passwords). (Access: admin)</documentation>
+      <input message="tns:getAllCustomersRequest"/>
+      <output message="tns:getAllCustomersResponse"/>
+    </operation>
+    <operation name="getDashboardStatistics">
+      <documentation>Returns the figures shown on the administrator dashboard. (Access: admin)</documentation>
+      <input message="tns:getDashboardStatisticsRequest"/>
+      <output message="tns:getDashboardStatisticsResponse"/>
+    </operation>
+    <operation name="getSalesReport">
+      <documentation>Returns sales figures for a date range (YYYY-MM-DD; empty = last 30 days). (Access: admin)</documentation>
+      <input message="tns:getSalesReportRequest"/>
+      <output message="tns:getSalesReportResponse"/>
+    </operation>
+  </portType>
+  <binding name="FoodOrderingBinding" type="tns:FoodOrderingPortType">
+    <soap:binding style="rpc" transport="http://schemas.xmlsoap.org/soap/http"/>
+    <operation name="getFoodItems">
+      <soap:operation soapAction="urn:online-food-ordering#getFoodItems" style="rpc"/>
+      <input>
+        <soap:body use="literal" namespace="urn:online-food-ordering"/>
+        <soap:header message="tns:AuthHeader" part="AuthHeader" use="literal"/>
+      </input>
+      <output>
+        <soap:body use="literal" namespace="urn:online-food-ordering"/>
+      </output>
+    </operation>
+    <operation name="getFoodById">
+      <soap:operation soapAction="urn:online-food-ordering#getFoodById" style="rpc"/>
+      <input>
+        <soap:body use="literal" namespace="urn:online-food-ordering"/>
+        <soap:header message="tns:AuthHeader" part="AuthHeader" use="literal"/>
+      </input>
+      <output>
+        <soap:body use="literal" namespace="urn:online-food-ordering"/>
+      </output>
+    </operation>
+    <operation name="getFoodByCategory">
+      <soap:operation soapAction="urn:online-food-ordering#getFoodByCategory" style="rpc"/>
+      <input>
+        <soap:body use="literal" namespace="urn:online-food-ordering"/>
+        <soap:header message="tns:AuthHeader" part="AuthHeader" use="literal"/>
+      </input>
+      <output>
+        <soap:body use="literal" namespace="urn:online-food-ordering"/>
+      </output>
+    </operation>
+    <operation name="searchFood">
+      <soap:operation soapAction="urn:online-food-ordering#searchFood" style="rpc"/>
+      <input>
+        <soap:body use="literal" namespace="urn:online-food-ordering"/>
+        <soap:header message="tns:AuthHeader" part="AuthHeader" use="literal"/>
+      </input>
+      <output>
+        <soap:body use="literal" namespace="urn:online-food-ordering"/>
+      </output>
+    </operation>
+    <operation name="getCategories">
+      <soap:operation soapAction="urn:online-food-ordering#getCategories" style="rpc"/>
+      <input>
+        <soap:body use="literal" namespace="urn:online-food-ordering"/>
+        <soap:header message="tns:AuthHeader" part="AuthHeader" use="literal"/>
+      </input>
+      <output>
+        <soap:body use="literal" namespace="urn:online-food-ordering"/>
+      </output>
+    </operation>
+    <operation name="registerCustomer">
+      <soap:operation soapAction="urn:online-food-ordering#registerCustomer" style="rpc"/>
+      <input>
+        <soap:body use="literal" namespace="urn:online-food-ordering"/>
+        <soap:header message="tns:AuthHeader" part="AuthHeader" use="literal"/>
+      </input>
+      <output>
+        <soap:body use="literal" namespace="urn:online-food-ordering"/>
+      </output>
+    </operation>
+    <operation name="loginCustomer">
+      <soap:operation soapAction="urn:online-food-ordering#loginCustomer" style="rpc"/>
+      <input>
+        <soap:body use="literal" namespace="urn:online-food-ordering"/>
+        <soap:header message="tns:AuthHeader" part="AuthHeader" use="literal"/>
+      </input>
+      <output>
+        <soap:body use="literal" namespace="urn:online-food-ordering"/>
+      </output>
+    </operation>
+    <operation name="getCustomerProfile">
+      <soap:operation soapAction="urn:online-food-ordering#getCustomerProfile" style="rpc"/>
+      <input>
+        <soap:body use="literal" namespace="urn:online-food-ordering"/>
+        <soap:header message="tns:AuthHeader" part="AuthHeader" use="literal"/>
+      </input>
+      <output>
+        <soap:body use="literal" namespace="urn:online-food-ordering"/>
+      </output>
+    </operation>
+    <operation name="updateCustomerProfile">
+      <soap:operation soapAction="urn:online-food-ordering#updateCustomerProfile" style="rpc"/>
+      <input>
+        <soap:body use="literal" namespace="urn:online-food-ordering"/>
+        <soap:header message="tns:AuthHeader" part="AuthHeader" use="literal"/>
+      </input>
+      <output>
+        <soap:body use="literal" namespace="urn:online-food-ordering"/>
+      </output>
+    </operation>
+    <operation name="changeCustomerPassword">
+      <soap:operation soapAction="urn:online-food-ordering#changeCustomerPassword" style="rpc"/>
+      <input>
+        <soap:body use="literal" namespace="urn:online-food-ordering"/>
+        <soap:header message="tns:AuthHeader" part="AuthHeader" use="literal"/>
+      </input>
+      <output>
+        <soap:body use="literal" namespace="urn:online-food-ordering"/>
+      </output>
+    </operation>
+    <operation name="getCart">
+      <soap:operation soapAction="urn:online-food-ordering#getCart" style="rpc"/>
+      <input>
+        <soap:body use="literal" namespace="urn:online-food-ordering"/>
+        <soap:header message="tns:AuthHeader" part="AuthHeader" use="literal"/>
+      </input>
+      <output>
+        <soap:body use="literal" namespace="urn:online-food-ordering"/>
+      </output>
+    </operation>
+    <operation name="addToCart">
+      <soap:operation soapAction="urn:online-food-ordering#addToCart" style="rpc"/>
+      <input>
+        <soap:body use="literal" namespace="urn:online-food-ordering"/>
+        <soap:header message="tns:AuthHeader" part="AuthHeader" use="literal"/>
+      </input>
+      <output>
+        <soap:body use="literal" namespace="urn:online-food-ordering"/>
+      </output>
+    </operation>
+    <operation name="updateCartItem">
+      <soap:operation soapAction="urn:online-food-ordering#updateCartItem" style="rpc"/>
+      <input>
+        <soap:body use="literal" namespace="urn:online-food-ordering"/>
+        <soap:header message="tns:AuthHeader" part="AuthHeader" use="literal"/>
+      </input>
+      <output>
+        <soap:body use="literal" namespace="urn:online-food-ordering"/>
+      </output>
+    </operation>
+    <operation name="removeFromCart">
+      <soap:operation soapAction="urn:online-food-ordering#removeFromCart" style="rpc"/>
+      <input>
+        <soap:body use="literal" namespace="urn:online-food-ordering"/>
+        <soap:header message="tns:AuthHeader" part="AuthHeader" use="literal"/>
+      </input>
+      <output>
+        <soap:body use="literal" namespace="urn:online-food-ordering"/>
+      </output>
+    </operation>
+    <operation name="clearCart">
+      <soap:operation soapAction="urn:online-food-ordering#clearCart" style="rpc"/>
+      <input>
+        <soap:body use="literal" namespace="urn:online-food-ordering"/>
+        <soap:header message="tns:AuthHeader" part="AuthHeader" use="literal"/>
+      </input>
+      <output>
+        <soap:body use="literal" namespace="urn:online-food-ordering"/>
+      </output>
+    </operation>
+    <operation name="placeOrder">
+      <soap:operation soapAction="urn:online-food-ordering#placeOrder" style="rpc"/>
+      <input>
+        <soap:body use="literal" namespace="urn:online-food-ordering"/>
+        <soap:header message="tns:AuthHeader" part="AuthHeader" use="literal"/>
+      </input>
+      <output>
+        <soap:body use="literal" namespace="urn:online-food-ordering"/>
+      </output>
+    </operation>
+    <operation name="getCustomerOrders">
+      <soap:operation soapAction="urn:online-food-ordering#getCustomerOrders" style="rpc"/>
+      <input>
+        <soap:body use="literal" namespace="urn:online-food-ordering"/>
+        <soap:header message="tns:AuthHeader" part="AuthHeader" use="literal"/>
+      </input>
+      <output>
+        <soap:body use="literal" namespace="urn:online-food-ordering"/>
+      </output>
+    </operation>
+    <operation name="getOrderDetails">
+      <soap:operation soapAction="urn:online-food-ordering#getOrderDetails" style="rpc"/>
+      <input>
+        <soap:body use="literal" namespace="urn:online-food-ordering"/>
+        <soap:header message="tns:AuthHeader" part="AuthHeader" use="literal"/>
+      </input>
+      <output>
+        <soap:body use="literal" namespace="urn:online-food-ordering"/>
+      </output>
+    </operation>
+    <operation name="updateOrderStatus">
+      <soap:operation soapAction="urn:online-food-ordering#updateOrderStatus" style="rpc"/>
+      <input>
+        <soap:body use="literal" namespace="urn:online-food-ordering"/>
+        <soap:header message="tns:AuthHeader" part="AuthHeader" use="literal"/>
+      </input>
+      <output>
+        <soap:body use="literal" namespace="urn:online-food-ordering"/>
+      </output>
+    </operation>
+    <operation name="getAllOrders">
+      <soap:operation soapAction="urn:online-food-ordering#getAllOrders" style="rpc"/>
+      <input>
+        <soap:body use="literal" namespace="urn:online-food-ordering"/>
+        <soap:header message="tns:AuthHeader" part="AuthHeader" use="literal"/>
+      </input>
+      <output>
+        <soap:body use="literal" namespace="urn:online-food-ordering"/>
+      </output>
+    </operation>
+    <operation name="addFoodItem">
+      <soap:operation soapAction="urn:online-food-ordering#addFoodItem" style="rpc"/>
+      <input>
+        <soap:body use="literal" namespace="urn:online-food-ordering"/>
+        <soap:header message="tns:AuthHeader" part="AuthHeader" use="literal"/>
+      </input>
+      <output>
+        <soap:body use="literal" namespace="urn:online-food-ordering"/>
+      </output>
+    </operation>
+    <operation name="updateFoodItem">
+      <soap:operation soapAction="urn:online-food-ordering#updateFoodItem" style="rpc"/>
+      <input>
+        <soap:body use="literal" namespace="urn:online-food-ordering"/>
+        <soap:header message="tns:AuthHeader" part="AuthHeader" use="literal"/>
+      </input>
+      <output>
+        <soap:body use="literal" namespace="urn:online-food-ordering"/>
+      </output>
+    </operation>
+    <operation name="deleteFoodItem">
+      <soap:operation soapAction="urn:online-food-ordering#deleteFoodItem" style="rpc"/>
+      <input>
+        <soap:body use="literal" namespace="urn:online-food-ordering"/>
+        <soap:header message="tns:AuthHeader" part="AuthHeader" use="literal"/>
+      </input>
+      <output>
+        <soap:body use="literal" namespace="urn:online-food-ordering"/>
+      </output>
+    </operation>
+    <operation name="addCategory">
+      <soap:operation soapAction="urn:online-food-ordering#addCategory" style="rpc"/>
+      <input>
+        <soap:body use="literal" namespace="urn:online-food-ordering"/>
+        <soap:header message="tns:AuthHeader" part="AuthHeader" use="literal"/>
+      </input>
+      <output>
+        <soap:body use="literal" namespace="urn:online-food-ordering"/>
+      </output>
+    </operation>
+    <operation name="updateCategory">
+      <soap:operation soapAction="urn:online-food-ordering#updateCategory" style="rpc"/>
+      <input>
+        <soap:body use="literal" namespace="urn:online-food-ordering"/>
+        <soap:header message="tns:AuthHeader" part="AuthHeader" use="literal"/>
+      </input>
+      <output>
+        <soap:body use="literal" namespace="urn:online-food-ordering"/>
+      </output>
+    </operation>
+    <operation name="deleteCategory">
+      <soap:operation soapAction="urn:online-food-ordering#deleteCategory" style="rpc"/>
+      <input>
+        <soap:body use="literal" namespace="urn:online-food-ordering"/>
+        <soap:header message="tns:AuthHeader" part="AuthHeader" use="literal"/>
+      </input>
+      <output>
+        <soap:body use="literal" namespace="urn:online-food-ordering"/>
+      </output>
+    </operation>
+    <operation name="getAllCustomers">
+      <soap:operation soapAction="urn:online-food-ordering#getAllCustomers" style="rpc"/>
+      <input>
+        <soap:body use="literal" namespace="urn:online-food-ordering"/>
+        <soap:header message="tns:AuthHeader" part="AuthHeader" use="literal"/>
+      </input>
+      <output>
+        <soap:body use="literal" namespace="urn:online-food-ordering"/>
+      </output>
+    </operation>
+    <operation name="getDashboardStatistics">
+      <soap:operation soapAction="urn:online-food-ordering#getDashboardStatistics" style="rpc"/>
+      <input>
+        <soap:body use="literal" namespace="urn:online-food-ordering"/>
+        <soap:header message="tns:AuthHeader" part="AuthHeader" use="literal"/>
+      </input>
+      <output>
+        <soap:body use="literal" namespace="urn:online-food-ordering"/>
+      </output>
+    </operation>
+    <operation name="getSalesReport">
+      <soap:operation soapAction="urn:online-food-ordering#getSalesReport" style="rpc"/>
+      <input>
+        <soap:body use="literal" namespace="urn:online-food-ordering"/>
+        <soap:header message="tns:AuthHeader" part="AuthHeader" use="literal"/>
+      </input>
+      <output>
+        <soap:body use="literal" namespace="urn:online-food-ordering"/>
+      </output>
+    </operation>
+  </binding>
+  <service name="FoodOrderingService">
+    <documentation>Food catalogue, customer, cart, order and administration operations.</documentation>
+    <port name="FoodOrderingPort" binding="tns:FoodOrderingBinding">
+      <soap:address location="http://127.0.0.1:8001/soap/food-service"/>
+    </port>
+  </service>
+</definitions>

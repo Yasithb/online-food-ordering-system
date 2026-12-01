@@ -1,0 +1,55 @@
+/* ==========================================================================
+   FoodHub - administrator dashboard (loaded after site.css)
+   ========================================================================== */
+
+body.admin { background: #f5f6fa; }
+
+/* Two classes + !important: Bootstrap makes .offcanvas-lg transparent on large screens. */
+.admin-sidebar.offcanvas-lg { width: 264px; background-color: #171b26 !important; color: #aeb6c5; }
+body.admin .soap-fab { left: auto; right: 1rem; }
+@media (min-width: 992px) {
+    .admin-sidebar { position: fixed; inset: 0 auto 0 0; z-index: 1030; display: flex; flex-direction: column; }
+    .admin-main { margin-left: 264px; }
+}
+.admin-sidebar .brand-mark { color: #fff; padding: 1.25rem 1.25rem .75rem; }
+.admin-sidebar .section-label { font-size: .68rem; text-transform: uppercase; letter-spacing: .1em; color: #6b7386; padding: 1rem 1.5rem .4rem; }
+.admin-sidebar .nav-link { display: flex; align-items: center; gap: .8rem; color: #aeb6c5; padding: .68rem 1rem; margin: .12rem .75rem; border-radius: .7rem; font-weight: 600; font-size: .93rem; }
+.admin-sidebar .nav-link i { font-size: 1.1rem; width: 1.3rem; text-align: center; }
+.admin-sidebar .nav-link:hover { background: rgba(255, 255, 255, .06); color: #fff; }
+.admin-sidebar .nav-link.active { background: var(--brand); color: #fff; box-shadow: 0 6px 16px rgba(232, 89, 12, .35); }
+.admin-sidebar .nav-link .badge { margin-left: auto; }
+.admin-sidebar .logout { color: #ff8787; background: none; border: 0; width: calc(100% - 1.5rem); text-align: left; }
+.admin-sidebar .sidebar-user { border-top: 1px solid rgba(255, 255, 255, .08); padding: 1rem 1.25rem; display: flex; gap: .75rem; align-items: center; }
+.admin-sidebar .sidebar-user .avatar { background: var(--brand); }
+
+.admin-topbar { background: #fff; border-bottom: 1px solid #e9ebf1; position: sticky; top: 0; z-index: 1020; }
+.admin-content { padding: 1.5rem; }
+@media (min-width: 992px) { .admin-content { padding: 2rem; } }
+
+.stat-card { border: 0; border-radius: 1.1rem; }
+.stat-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); }
+.stat-card .stat-icon { width: 3.2rem; height: 3.2rem; border-radius: 1rem; display: grid; place-items: center; font-size: 1.5rem; flex: none; }
+.stat-card .stat-value { font-size: 1.5rem; font-weight: 800; line-height: 1.15; white-space: nowrap; }
+.stat-card .stat-label { color: var(--ink-soft); font-size: .85rem; font-weight: 600; }
+.tone-orange { background: #fff1e6; color: var(--brand); }
+.tone-green { background: #e6fcf0; color: #2f9e44; }
+.tone-blue { background: #e7f1ff; color: #1c7ed6; }
+.tone-purple { background: #f1ebff; color: var(--purple); }
+
+.card-header-clean { background: transparent; border-bottom: 1px solid var(--line); padding: 1rem 1.25rem; display: flex; justify-content: space-between; align-items: center; gap: .75rem; flex-wrap: wrap; }
+.card-header-clean h2 { font-size: 1.05rem; margin: 0; }
+.admin .card { border-color: #e9ebf1; }
+.admin .table-hover tbody tr:hover > * { background-color: #fff8f2; }
+.chart-box { position: relative; height: 290px; }
+.rank { width: 1.8rem; height: 1.8rem; border-radius: .6rem; background: var(--brand-soft); color: var(--brand); display: inline-grid; place-items: center; font-weight: 800; font-size: .8rem; flex: none; }
+.progress { height: .45rem; border-radius: 999px; background: #f0f1f5; }
+.progress-bar { background: var(--brand); border-radius: 999px; }
+.image-preview { width: 100%; aspect-ratio: 3 / 2; border: 2px dashed #d9dce5; border-radius: 1rem; overflow: hidden; display: grid; place-items: center; background: #fafbfc; color: var(--ink-soft); text-align: center; }
+.image-preview img, .image-preview .food-placeholder { width: 100%; height: 100%; object-fit: cover; font-size: 4rem; }
+.form-switch .form-check-input { width: 2.6em; height: 1.4em; cursor: pointer; }
+
+@media print {
+    .admin-sidebar, .admin-topbar, .no-print, .soap-fab, .toast-container { display: none !important; }
+    .admin-main { margin: 0 !important; }
+    body.admin { background: #fff; }
+}
