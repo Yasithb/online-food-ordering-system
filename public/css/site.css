@@ -502,3 +502,23 @@ html[data-theme="light"] .theme-toggle { border-color: #e7d9ca; background: #fff
 .dropdown-item:hover { background: var(--brand-soft); color: var(--brand-dark); }
 .dropdown-item:hover .dd-icon { background: var(--brand); color: #fff; }
 .dropdown-item:active .dd-icon { background: #fff; color: var(--brand); }
+
+/* Checked checkboxes / switches keep the brand colour in both themes (the theme rules above would otherwise win). */
+html[data-theme="light"] .form-check-input:checked, html[data-theme="dark"] .form-check-input:checked { background-color: var(--brand); border-color: var(--brand); }
+html[data-theme="light"] .form-switch .form-check-input:not(:checked) { background-color: #e9e4de; border-color: #c8c2ba; --bs-form-switch-bg: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='-4 -4 8 8'%3e%3ccircle r='3' fill='%23ffffff'/%3e%3c/svg%3e"); }
+html[data-theme="light"] .form-switch .form-check-input:focus:not(:checked) { --bs-form-switch-bg: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='-4 -4 8 8'%3e%3ccircle r='3' fill='%23ffffff'/%3e%3c/svg%3e"); }
+
+/* Category chips in dark mode */
+html[data-theme="dark"] .chip-cat { background: #111c28; border-color: #2c3947; color: var(--ink); box-shadow: 0 2px 10px rgba(0, 0, 0, .3); }
+html[data-theme="dark"] .chip-cat .chip-icon { background: #30241e; color: #ff9a48; }
+html[data-theme="dark"] .chip-cat .chip-count { background: #1b2937; color: #a6afbc; }
+html[data-theme="dark"] .chip-cat:hover { background: #162432; border-color: var(--brand); box-shadow: 0 10px 22px rgba(255, 122, 24, .18); }
+html[data-theme="dark"] .chip-cat:hover .chip-icon { background: var(--brand); color: #fff; }
+html[data-theme="dark"] .chip-cat.active { background: linear-gradient(135deg, #ff922b, var(--brand)); border-color: transparent; color: #fff; box-shadow: 0 10px 24px rgba(255, 122, 24, .35); }
+html[data-theme="dark"] .chip-cat.active .chip-icon { background: rgba(255, 255, 255, .25); color: #fff; }
+html[data-theme="dark"] .chip-cat.active .chip-count { background: rgba(255, 255, 255, .28); color: #fff; }
+
+/* "Popular" badge: --ink turns near-white in dark mode, so use fixed colours that read on any photo. */
+.food-media .badge-popular { background: rgba(31, 36, 48, .92); color: #fff; backdrop-filter: blur(4px); box-shadow: 0 4px 12px rgba(0, 0, 0, .25); }
+html[data-theme="dark"] .food-media .badge-popular { background: rgba(8, 15, 24, .88); border: 1px solid rgba(255, 255, 255, .18); color: #fff; }
+html[data-theme="light"] .food-media .badge-popular { background: rgba(31, 36, 48, .92); }
