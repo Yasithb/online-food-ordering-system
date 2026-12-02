@@ -324,6 +324,28 @@
         });
     });
 
+    // ---- Today's deal countdown (resets at local midnight) ----------------------
+    const countdown = document.querySelector('[data-deal-countdown]');
+    if (countdown) {
+        const hours = countdown.querySelector('[data-countdown-hours]');
+        const minutes = countdown.querySelector('[data-countdown-minutes]');
+        const seconds = countdown.querySelector('[data-countdown-seconds]');
+
+        const updateCountdown = () => {
+            const now = new Date();
+            const midnight = new Date(now);
+            midnight.setHours(24, 0, 0, 0);
+            const remaining = Math.max(0, midnight.getTime() - now.getTime());
+            const totalSeconds = Math.floor(remaining / 1000);
+            hours.textContent = String(Math.floor(totalSeconds / 3600)).padStart(2, '0');
+            minutes.textContent = String(Math.floor((totalSeconds % 3600) / 60)).padStart(2, '0');
+            seconds.textContent = String(totalSeconds % 60).padStart(2, '0');
+        };
+
+        updateCountdown();
+        setInterval(updateCountdown, 1000);
+    }
+
     document.querySelectorAll('input[type="file"][data-preview]').forEach((input) => {
         input.addEventListener('change', () => {
             const file = input.files[0];

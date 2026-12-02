@@ -45,6 +45,42 @@
         </div>
     </section>
 
+    {{-- Today's deal --}}
+    @if ($popular->isNotEmpty())
+        @php($deal = $popular[0])
+        <section class="deal-section py-4">
+            <div class="container">
+                <div class="deal-banner">
+                    <div class="deal-glow deal-glow-one"></div>
+                    <div class="deal-glow deal-glow-two"></div>
+                    <div class="row align-items-center g-4 position-relative">
+                        <div class="col-lg-7">
+                            <span class="deal-label"><i class="bi bi-lightning-charge-fill"></i> Today's special</span>
+                            <h2>{{ $deal['name'] }} <span>20% off</span></h2>
+                            <p>Freshly made and delivered hot. Save on today's most-loved order before the deal ends.</p>
+                            <div class="deal-actions">
+                                <a href="{{ route('menu.show', $deal['id']) }}" class="btn btn-light fw-bold px-4">Get the deal <i class="bi bi-arrow-right ms-1"></i></a>
+                                <div class="deal-countdown" data-deal-countdown aria-label="Time remaining for today's deal">
+                                    <span><strong data-countdown-hours>00</strong><small>Hours</small></span>
+                                    <b>:</b>
+                                    <span><strong data-countdown-minutes>00</strong><small>Mins</small></span>
+                                    <b>:</b>
+                                    <span><strong data-countdown-seconds>00</strong><small>Secs</small></span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-lg-5">
+                            <div class="deal-visual">
+                                <span class="deal-badge">SAVE<br><strong>20%</strong></span>
+                                <img src="{{ food_image($deal['image']) }}" alt="{{ $deal['name'] }}">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    @endif
+
     {{-- Categories --}}
     <section class="section pb-0" id="categories">
         <div class="container">
