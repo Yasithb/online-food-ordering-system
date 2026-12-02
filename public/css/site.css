@@ -522,3 +522,7 @@ html[data-theme="dark"] .chip-cat.active .chip-count { background: rgba(255, 255
 .food-media .badge-popular { background: rgba(31, 36, 48, .92); color: #fff; backdrop-filter: blur(4px); box-shadow: 0 4px 12px rgba(0, 0, 0, .25); }
 html[data-theme="dark"] .food-media .badge-popular { background: rgba(8, 15, 24, .88); border: 1px solid rgba(255, 255, 255, .18); color: #fff; }
 html[data-theme="light"] .food-media .badge-popular { background: rgba(31, 36, 48, .92); }
+
+/* Pagination: the current page keeps its brand fill in both themes (theme button rules would otherwise win). */
+html[data-theme="light"] nav.justify-items-center .active > .page-link,
+html[data-theme="dark"] nav.justify-items-center .active > .page-link { background: var(--brand); border-color: var(--brand); color: #fff; }
