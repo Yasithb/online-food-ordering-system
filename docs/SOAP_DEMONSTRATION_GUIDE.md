@@ -258,7 +258,7 @@ Content-Type: text/xml; charset=utf-8
         <name>Chicken Fried Rice</name>
         <description>Wok-fried basmati rice with tender chicken, egg, carrot, leeks and a dash of soy sauce.</description>
         <price>950.00</price>
-        <image>images/foods/chicken-fried-rice.svg</image>
+        <image>images/foods/chicken-fried-rice.jpg</image>
         <availability>true</availability>
         <totalSold>4</totalSold>
       </return>
@@ -277,7 +277,7 @@ Content-Type: text/xml; charset=utf-8
 [
     'id' => 1, 'categoryId' => 1, 'categoryName' => 'Rice and Biryani', 'name' => 'Chicken Fried Rice',
     'description' => 'Wok-fried basmati rice with tender chicken, egg, carrot, leeks and a dash of soy sauce.',
-    'price' => 950.0, 'image' => 'images/foods/chicken-fried-rice.svg', 'availability' => true, 'totalSold' => 4,
+    'price' => 950.0, 'image' => 'images/foods/chicken-fried-rice.jpg', 'availability' => true, 'totalSold' => 4,
 ]
 ```
 

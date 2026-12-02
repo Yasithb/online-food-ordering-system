@@ -16,7 +16,7 @@ if (! function_exists('food_image')) {
     /**
      * Public URL of a food image, or null when the item has no image.
      * Paths are stored relative to the public folder, e.g.
-     * "images/foods/chicken-kottu.svg" or "storage/foods/abc123.jpg".
+     * "images/foods/chicken-kottu.jpg" or "storage/foods/abc123.jpg".
      */
     function food_image(?string $path): ?string
     {
