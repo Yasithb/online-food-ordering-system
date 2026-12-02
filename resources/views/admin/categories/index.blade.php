@@ -16,7 +16,7 @@
                                 <tr>
                                     <td>
                                         <div class="d-flex align-items-center gap-3">
-                                            <span class="rank fs-5" style="width: 2.6rem; height: 2.6rem">{{ food_emoji($category['categoryName']) }}</span>
+                                            <span class="rank fs-5" style="width: 2.6rem; height: 2.6rem"><span class="mi">{{ food_icon($category['categoryName']) }}</span></span>
                                             <div class="min-w-0">
                                                 <div class="fw-semibold">{{ $category['categoryName'] }}</div>
                                                 <div class="small text-muted">{{ $category['description'] ?: 'No description' }}</div>
