@@ -291,6 +291,23 @@
     }
 
     // ---- Small helpers -----------------------------------------------------------------
+    document.querySelectorAll('[data-theme-toggle]').forEach((button) => {
+        const updateThemeButton = () => {
+            const light = document.documentElement.dataset.theme === 'light';
+            button.innerHTML = `<i class="bi ${light ? 'bi-moon-stars-fill' : 'bi-sun-fill'}" aria-hidden="true"></i><span class="visually-hidden">Switch to ${light ? 'dark' : 'light'} mode</span>`;
+            button.setAttribute('aria-label', `Switch to ${light ? 'dark' : 'light'} mode`);
+            button.title = `Switch to ${light ? 'dark' : 'light'} mode`;
+        };
+        updateThemeButton();
+        button.addEventListener('click', () => {
+            const theme = document.documentElement.dataset.theme === 'light' ? 'dark' : 'light';
+            document.documentElement.dataset.theme = theme;
+            document.body.dataset.theme = theme;
+            try { localStorage.setItem('foodhub-theme', theme); } catch { /* theme still changes for this page */ }
+            updateThemeButton();
+        });
+    });
+
     document.querySelectorAll('[data-toggle-password]').forEach((button) => {
         button.addEventListener('click', () => {
             const input = document.querySelector(button.dataset.togglePassword);
