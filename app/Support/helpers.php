@@ -48,6 +48,31 @@ if (! function_exists('food_emoji')) {
     }
 }
 
+if (! function_exists('food_icon')) {
+    /** Material Icons ligature name for a category or food name. */
+    function food_icon(?string $name): string
+    {
+        $name = strtolower((string) $name);
+
+        $map = [
+            'biryani' => 'rice_bowl', 'rice' => 'rice_bowl', 'kottu' => 'ramen_dining', 'noodle' => 'ramen_dining',
+            'burger' => 'lunch_dining', 'pizza' => 'local_pizza', 'beverage' => 'local_cafe', 'juice' => 'local_bar',
+            'drink' => 'local_cafe', 'coffee' => 'coffee', 'tea' => 'emoji_food_beverage', 'dessert' => 'cake',
+            'cake' => 'cake', 'ice' => 'icecream', 'salad' => 'eco', 'soup' => 'soup_kitchen', 'chicken' => 'kebab_dining',
+            'sea' => 'set_meal', 'fish' => 'set_meal', 'sandwich' => 'bakery_dining', 'bread' => 'bakery_dining',
+            'snack' => 'tapas', 'short' => 'tapas',
+        ];
+
+        foreach ($map as $keyword => $icon) {
+            if (str_contains($name, $keyword)) {
+                return $icon;
+            }
+        }
+
+        return 'restaurant';
+    }
+}
+
 if (! function_exists('status_color')) {
     /** Bootstrap contextual colour for an order or payment status. */
     function status_color(?string $status): string
