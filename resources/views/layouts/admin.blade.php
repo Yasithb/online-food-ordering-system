@@ -4,6 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
+    <script>try { document.documentElement.dataset.theme = localStorage.getItem('foodhub-theme') === 'light' ? 'light' : 'dark'; } catch { document.documentElement.dataset.theme = 'dark'; }</script>
     <title>@yield('title', 'Dashboard') · {{ config('app.name') }} Admin</title>
     <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🍛</text></svg>">
     <link rel="stylesheet" href="{{ asset('vendor/bootstrap/bootstrap.min.css') }}">
@@ -12,7 +13,7 @@
     <link rel="stylesheet" href="{{ asset('css/admin.css') }}">
     @stack('styles')
 </head>
-<body class="admin" data-login-url="{{ route('login') }}">
+<body class="admin" data-theme="dark" data-login-url="{{ route('login') }}">
 
 @php
     $adminNav = [
@@ -68,6 +69,9 @@
         </div>
         <div class="ms-auto d-flex align-items-center gap-2">
             @yield('actions')
+            <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch to light mode" title="Switch to light mode">
+                <i class="bi bi-sun-fill" aria-hidden="true"></i><span class="visually-hidden">Switch to light mode</span>
+            </button>
             <span class="badge text-bg-light border d-none d-md-inline-flex align-items-center gap-1 py-2">
                 <i class="bi bi-shield-lock-fill text-brand"></i> Administrator
             </span>

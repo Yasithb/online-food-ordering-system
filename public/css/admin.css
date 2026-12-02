@@ -53,3 +53,23 @@ body.admin .soap-fab { left: auto; right: 1rem; }
     .admin-main { margin: 0 !important; }
     body.admin { background: #fff; }
 }
+
+/* ---------- Night mode (the theme toggle sets html[data-theme]) ---------- */
+html[data-theme="dark"] body.admin { background: var(--cream); }
+html[data-theme="dark"] .admin-sidebar.offcanvas-lg { background-color: #0a111a !important; border-right: 1px solid var(--line); }
+html[data-theme="dark"] .admin-sidebar .section-label { color: #5f6c7c; }
+html[data-theme="dark"] .admin-topbar { background: rgba(10, 17, 26, .92); border-bottom-color: var(--line); backdrop-filter: blur(8px); }
+html[data-theme="dark"] .admin .card { border-color: var(--line); }
+html[data-theme="dark"] .admin .table-hover tbody tr:hover > * { background-color: #192633; }
+html[data-theme="dark"] .admin .btn-light { --bs-btn-color: var(--ink); --bs-btn-bg: #162432; --bs-btn-border-color: #2c3947; --bs-btn-hover-color: #fff; --bs-btn-hover-bg: #1f3144; --bs-btn-hover-border-color: #3a4a5c; --bs-btn-active-bg: #1f3144; --bs-btn-active-color: #fff; }
+html[data-theme="dark"] .tone-orange { background: #3a2415; color: #ff9a48; }
+html[data-theme="dark"] .tone-green { background: #16301f; color: #7ed48f; }
+html[data-theme="dark"] .tone-blue { background: #14283d; color: #6db3ff; }
+html[data-theme="dark"] .tone-purple { background: #261f3d; color: #b69cff; }
+html[data-theme="dark"] .progress { background: #1a2735; }
+html[data-theme="dark"] .image-preview { border-color: #344354; background: #0e1722; }
+html[data-theme="dark"] .list-group-item { background: #101a26; color: var(--ink); border-color: var(--line); }
+html[data-theme="dark"] .btn-close { filter: invert(1) grayscale(1); }
+html[data-theme="dark"] .badge.text-bg-light { border-color: var(--line) !important; }
+.admin-topbar .theme-toggle { flex: none; }
+html[data-theme="light"] .admin-sidebar .brand-mark, html[data-theme="light"] .admin-sidebar .brand-mark:hover { color: #fff; }

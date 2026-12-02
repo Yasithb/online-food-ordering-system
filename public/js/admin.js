@@ -10,6 +10,30 @@
     const currency = (value) => 'LKR ' + Number(value).toLocaleString('en-LK', { maximumFractionDigits: 0 });
     const readJson = (id) => JSON.parse(document.getElementById(id)?.textContent || 'null');
 
+    // ---- Chart colours follow the light/dark theme ----------------------------------
+    const charts = [];
+    const isDark = () => document.documentElement.dataset.theme !== 'light';
+    const chartColors = () => isDark()
+        ? { text: '#a6afbc', grid: '#263341', border: '#101a26', bars: 'rgba(166, 175, 188, .28)' }
+        : { text: '#5b6472', grid: '#f0f1f5', border: '#ffffff', bars: 'rgba(31, 36, 48, .12)' };
+    const applyChartTheme = () => {
+        const c = chartColors();
+        charts.forEach((chart) => {
+            const { scales, plugins } = chart.options;
+            plugins.legend.labels.color = c.text;
+            Object.values(scales || {}).forEach((scale) => {
+                scale.ticks = { ...scale.ticks, color: c.text };
+                if (scale.grid && scale.grid.display !== false) scale.grid.color = c.grid;
+            });
+            chart.data.datasets.forEach((dataset) => {
+                if (dataset.type === 'bar') dataset.backgroundColor = c.bars;
+                if (chart.config.type === 'doughnut') dataset.borderColor = c.border;
+            });
+            chart.update();
+        });
+    };
+    new MutationObserver(applyChartTheme).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+
     // ---- Sales chart (dashboard + reports) -------------------------------------
     const salesCanvas = document.getElementById('sales-chart');
     const dailySales = readJson('daily-sales-data');
@@ -19,7 +43,7 @@
         gradient.addColorStop(0, 'rgba(232, 89, 12, .28)');
         gradient.addColorStop(1, 'rgba(232, 89, 12, 0)');
 
-        new Chart(salesCanvas, {
+        charts.push(new Chart(salesCanvas, {
             data: {
                 labels,
                 datasets: [
@@ -40,22 +64,23 @@
                     orders: { beginAtZero: true, position: 'right', grid: { display: false }, ticks: { precision: 0 } },
                 },
             },
-        });
+        }));
     }
 
     // ---- Order status doughnut ----------------------------------------------------
     const statusCanvas = document.getElementById('status-chart');
     const statusSummary = readJson('status-summary-data');
     if (statusCanvas && statusSummary && window.Chart) {
-        new Chart(statusCanvas, {
+        charts.push(new Chart(statusCanvas, {
             type: 'doughnut',
             data: {
                 labels: statusSummary.map((row) => row.status),
                 datasets: [{ data: statusSummary.map((row) => row.count), backgroundColor: statusSummary.map((row) => STATUS_COLORS[row.status]), borderWidth: 3, borderColor: '#fff' }],
             },
             options: { maintainAspectRatio: false, cutout: '62%', plugins: { legend: { position: 'bottom', labels: { usePointStyle: true, boxHeight: 7 } } } },
-        });
+        }));
     }
+    applyChartTheme();
 
     // ---- Food availability switch (no page reload) ---------------------------------
     document.querySelectorAll('[data-availability-url]').forEach((toggle) => {
