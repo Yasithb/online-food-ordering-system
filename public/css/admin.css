@@ -105,3 +105,12 @@ body.admin #toast-container { top: 4.6rem !important; z-index: 1085; }
 
 .admin .form-switch { display: flex; align-items: center; gap: .55rem; padding-left: 0; }
 .admin .form-switch .form-check-input { margin-left: 0; flex: none; }
+
+/* Admin pagination: compact and evenly padded inside the card */
+.admin .card-body.border-top { padding: 1.1rem 1rem 1.4rem !important; }
+.admin nav.justify-items-center { width: 100%; }
+.admin nav.justify-items-center > .d-sm-flex { gap: .75rem; }
+.admin nav.justify-items-center .pagination { gap: .35rem; }
+.admin nav.justify-items-center .page-link { min-width: 2.35rem; height: 2.35rem; padding: 0 .6rem; font-size: .9rem; }
+.admin nav.justify-items-center .active > .page-link { box-shadow: 0 4px 10px rgba(232, 89, 12, .3); }
+.admin nav.justify-items-center a.page-link:hover { transform: none; }
