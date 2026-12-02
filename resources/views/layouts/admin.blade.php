@@ -69,6 +69,20 @@
         </div>
         <div class="ms-auto d-flex align-items-center gap-2">
             @yield('actions')
+            <div class="dropdown" id="order-notifications" data-url="{{ route('admin.notifications.orders') }}">
+                <button class="notif-bell" type="button" data-bs-toggle="dropdown" data-bs-auto-close="outside" aria-expanded="false" aria-label="New order notifications" title="New orders">
+                    <i class="bi bi-bell-fill" aria-hidden="true"></i>
+                    <span class="notif-badge d-none" data-notif-count>0</span>
+                </button>
+                <div class="dropdown-menu dropdown-menu-end notif-menu">
+                    <div class="notif-head">
+                        <strong>New orders</strong>
+                        <span class="small text-muted" data-notif-summary>Checking…</span>
+                    </div>
+                    <div class="notif-list" data-notif-list></div>
+                    <a class="notif-foot" href="{{ route('admin.orders.index', ['status' => 'Pending']) }}">View all pending orders <i class="bi bi-arrow-right"></i></a>
+                </div>
+            </div>
             <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch to light mode" title="Switch to light mode">
                 <i class="bi bi-sun-fill" aria-hidden="true"></i><span class="visually-hidden">Switch to light mode</span>
             </button>

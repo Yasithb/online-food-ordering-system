@@ -82,6 +82,104 @@
     }
     applyChartTheme();
 
+    // ---- New-order notifications (bell in the top bar) -----------------------------------
+    // Pending orders are the notifications: confirming (or cancelling) an order removes it.
+    const notifRoot = document.getElementById('order-notifications');
+    if (notifRoot) {
+        const countEl = notifRoot.querySelector('[data-notif-count]');
+        const summaryEl = notifRoot.querySelector('[data-notif-summary]');
+        const listEl = notifRoot.querySelector('[data-notif-list]');
+        const bell = notifRoot.querySelector('.notif-bell');
+        const SEEN_KEY = 'foodhub-admin-seen-orders';
+        let seenIds = [];
+        try { seenIds = JSON.parse(localStorage.getItem(SEEN_KEY) || '[]'); } catch { seenIds = []; }
+        const seen = new Set(seenIds);
+        const escapeHtml = (text) => String(text).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+        const ago = (iso) => {
+            const minutes = Math.max(0, Math.round((Date.now() - new Date(iso).getTime()) / 60000));
+            if (minutes < 1) return 'just now';
+            if (minutes < 60) return `${minutes} min ago`;
+            const hours = Math.round(minutes / 60);
+            return hours < 24 ? `${hours} h ago` : `${Math.round(hours / 24)} d ago`;
+        };
+        const beep = () => {
+            try {
+                const ctx = new (window.AudioContext || window.webkitAudioContext)();
+                const osc = ctx.createOscillator();
+                const gain = ctx.createGain();
+                osc.type = 'sine';
+                osc.frequency.value = 880;
+                gain.gain.setValueAtTime(.12, ctx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(.0001, ctx.currentTime + .4);
+                osc.connect(gain);
+                gain.connect(ctx.destination);
+                osc.start();
+                osc.stop(ctx.currentTime + .4);
+            } catch { /* sound is optional (browsers block it until the page is clicked) */ }
+        };
+
+        const render = (data) => {
+            countEl.textContent = data.count > 99 ? '99+' : data.count;
+            countEl.classList.toggle('d-none', data.count === 0);
+            summaryEl.textContent = data.count === 0 ? 'All caught up' : `${data.count} waiting for confirmation`;
+            listEl.innerHTML = data.orders.length === 0
+                ? '<div class="notif-empty"><i class="bi bi-check2-circle"></i>No pending orders</div>'
+                : data.orders.map((order) => `
+                    <div class="notif-item" data-order="${order.id}">
+                        <a href="${order.url}" class="notif-body">
+                            <span class="notif-dot"><i class="bi bi-receipt"></i></span>
+                            <span class="min-w-0">
+                                <strong class="d-block text-truncate">${escapeHtml(order.orderNumber)}</strong>
+                                <small class="d-block text-truncate">${escapeHtml(order.customerName)} · ${order.itemCount} item(s) · ${escapeHtml(order.total)}</small>
+                                <small class="notif-time">${ago(order.orderDate)}</small>
+                            </span>
+                        </a>
+                        <button type="button" class="btn btn-sm btn-brand" data-confirm-order="${order.statusUrl}">Confirm</button>
+                    </div>`).join('');
+        };
+
+        const poll = async () => {
+            if (document.hidden) return;
+            try {
+                const data = await FoodHub.request(notifRoot.dataset.url);
+                const fresh = data.orders.filter((order) => !seen.has(order.id));
+                render(data);
+                if (fresh.length) {
+                    fresh.forEach((order) => seen.add(order.id));
+                    localStorage.setItem(SEEN_KEY, JSON.stringify([...seen].slice(-200)));
+                    FoodHub.toast(fresh.length === 1
+                        ? `New order ${fresh[0].orderNumber} from ${fresh[0].customerName} (${fresh[0].total})`
+                        : `${fresh.length} new orders are waiting for confirmation`, 'info');
+                    bell.classList.remove('ring');
+                    void bell.offsetWidth;
+                    bell.classList.add('ring');
+                    beep();
+                }
+            } catch { /* keep the last list; try again on the next tick */ }
+        };
+
+        // Confirm straight from the bell: the order leaves the Pending list, so the notification disappears.
+        listEl.addEventListener('click', async (event) => {
+            const button = event.target.closest('[data-confirm-order]');
+            if (!button) return;
+            FoodHub.setLoading(button, true);
+            try {
+                const result = await FoodHub.request(button.dataset.confirmOrder, 'PATCH', { status: 'Confirmed' });
+                FoodHub.toast(result.message);
+                button.closest('.notif-item')?.remove();
+                await poll();
+                if (window.location.pathname.startsWith('/admin/orders')) setTimeout(() => window.location.reload(), 700);
+            } catch (error) {
+                FoodHub.setLoading(button, false);
+                FoodHub.toast(error.message, 'danger');
+            }
+        });
+
+        poll();
+        setInterval(poll, 8000);
+        document.addEventListener('visibilitychange', () => { if (!document.hidden) poll(); });
+    }
+
     // ---- Food availability switch (no page reload) ---------------------------------
     document.querySelectorAll('[data-availability-url]').forEach((toggle) => {
         toggle.addEventListener('change', async () => {

@@ -92,6 +92,8 @@ Route::prefix('admin')->name('admin.')->middleware(['auth', 'admin'])->group(fun
     Route::get('/orders/{orderId}', [Admin\OrderController::class, 'show'])->whereNumber('orderId')->name('orders.show');
     Route::patch('/orders/{orderId}/status', [Admin\OrderController::class, 'updateStatus'])->whereNumber('orderId')->name('orders.status');
 
+    Route::get('/notifications/orders', [Admin\NotificationController::class, 'orders'])->middleware('throttle:120,1')->name('notifications.orders');
+
     Route::get('/customers', [Admin\CustomerController::class, 'index'])->name('customers.index');
     Route::get('/reports', [Admin\ReportController::class, 'index'])->name('reports.index');
 });

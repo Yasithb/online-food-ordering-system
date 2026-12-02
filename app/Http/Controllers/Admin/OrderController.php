@@ -6,6 +6,7 @@ use App\Enums\OrderStatus;
 use App\Http\Controllers\Controller;
 use App\Services\Soap\Clients\FoodServiceClient;
 use App\Support\ArrayPaginator;
+use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Str;
@@ -60,11 +61,18 @@ class OrderController extends Controller
     }
 
     /** SOAP: updateOrderStatus (the service validates the status transition) */
-    public function updateStatus(Request $request, int $orderId): RedirectResponse
+    public function updateStatus(Request $request, int $orderId): RedirectResponse|JsonResponse
     {
         $data = $request->validate(['status' => ['required', Rule::in(OrderStatus::values())]]);
 
         $order = $this->soap->updateOrderStatus($orderId, $data['status']);
+
+        if ($request->expectsJson()) {
+            return response()->json([
+                'message' => "Order {$order['orderNumber']} is now {$order['orderStatus']}.",
+                'status' => $order['orderStatus'],
+            ]);
+        }
 
         return back()->with('success', "Order {$order['orderNumber']} is now {$order['orderStatus']}.");
     }
