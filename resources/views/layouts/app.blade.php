@@ -4,6 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
+    <script>try { document.documentElement.dataset.theme = localStorage.getItem('foodhub-theme') === 'light' ? 'light' : 'dark'; } catch { document.documentElement.dataset.theme = 'dark'; }</script>
     <title>@yield('title', 'Order food online') · {{ config('app.name') }}</title>
     <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🍛</text></svg>">
     <link rel="stylesheet" href="{{ asset('vendor/bootstrap/bootstrap.min.css') }}">
@@ -12,7 +13,7 @@
     <link rel="stylesheet" href="{{ asset('css/site.css') }}">
     @stack('styles')
 </head>
-<body class="d-flex flex-column min-vh-100" data-login-url="{{ route('login') }}">
+<body class="d-flex flex-column min-vh-100" data-theme="dark" data-login-url="{{ route('login') }}">
 
 <nav class="navbar navbar-expand-lg sticky-top site-nav py-2">
     <div class="container">
@@ -22,6 +23,9 @@
         </a>
 
         <div class="d-flex align-items-center gap-2 order-lg-3 ms-auto ms-lg-3">
+            <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch to light mode" title="Switch to light mode">
+                <i class="bi bi-sun-fill" aria-hidden="true"></i><span class="visually-hidden">Switch to light mode</span>
+            </button>
             @auth
                 @if (auth()->user()->isCustomer())
                     <a href="{{ route('cart.index') }}" class="cart-button" aria-label="Shopping cart">
