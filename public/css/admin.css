@@ -102,3 +102,6 @@ html[data-theme="dark"] .notif-item:hover, html[data-theme="dark"] .notif-foot:h
 html[data-theme="dark"] .notif-body { color: var(--ink); }
 
 body.admin #toast-container { top: 4.6rem !important; z-index: 1085; }
+
+.admin .form-switch { display: flex; align-items: center; gap: .55rem; padding-left: 0; }
+.admin .form-switch .form-check-input { margin-left: 0; flex: none; }
