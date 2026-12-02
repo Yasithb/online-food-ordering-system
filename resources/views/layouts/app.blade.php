@@ -8,6 +8,7 @@
     <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🍛</text></svg>">
     <link rel="stylesheet" href="{{ asset('vendor/bootstrap/bootstrap.min.css') }}">
     <link rel="stylesheet" href="{{ asset('vendor/bootstrap-icons/bootstrap-icons.min.css') }}">
+    <link rel="stylesheet" href="{{ asset('vendor/material-icons/material-icons.css') }}">
     <link rel="stylesheet" href="{{ asset('css/site.css') }}">
     @stack('styles')
 </head>
@@ -70,7 +71,7 @@
                     <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown" aria-expanded="false">Categories</a>
                     <ul class="dropdown-menu">
                         @forelse ($navCategories as $category)
-                            <li><a class="dropdown-item" href="{{ route('menu.index', ['category' => $category['id']]) }}">{{ food_emoji($category['categoryName']) }} {{ $category['categoryName'] }}</a></li>
+                            <li><a class="dropdown-item" href="{{ route('menu.index', ['category' => $category['id']]) }}"><span class="dd-icon"><span class="mi">{{ food_icon($category['categoryName']) }}</span></span>{{ $category['categoryName'] }}</a></li>
                         @empty
                             <li><span class="dropdown-item-text text-muted">No categories yet</span></li>
                         @endforelse

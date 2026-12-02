@@ -19,7 +19,7 @@
                 @if ($keyword !== '')
                     Results for “{{ $keyword }}”
                 @else
-                    {{ $activeCategory ? food_emoji($activeCategory['categoryName']).' '.$activeCategory['categoryName'] : 'Our menu' }}
+                    @if ($activeCategory)<span class="page-icon"><span class="mi">{{ food_icon($activeCategory['categoryName']) }}</span></span>{{ $activeCategory['categoryName'] }}@else Our menu @endif
                 @endif
             </h1>
             <p class="text-muted mb-0">
@@ -36,12 +36,17 @@
     <div class="container py-4">
         {{-- Category filter --}}
         <div class="chip-row mb-3">
-            <a href="{{ route('menu.index', array_filter(['q' => $keyword, 'sort' => $sort !== 'recommended' ? $sort : null])) }}" class="chip {{ $activeCategory ? '' : 'active' }}">🍽️ All</a>
+            <a href="{{ route('menu.index', array_filter(['q' => $keyword, 'sort' => $sort !== 'recommended' ? $sort : null])) }}" class="chip chip-cat {{ $activeCategory ? '' : 'active' }}">
+                <span class="chip-icon"><span class="mi">restaurant_menu</span></span>
+                <span class="chip-label">All</span>
+                <span class="chip-count">{{ collect($categories)->sum('foodCount') }}</span>
+            </a>
             @foreach ($categories as $category)
                 <a href="{{ route('menu.index', array_filter(['category' => $category['id'], 'q' => $keyword, 'sort' => $sort !== 'recommended' ? $sort : null])) }}"
-                   class="chip {{ ($activeCategory['id'] ?? null) === $category['id'] ? 'active' : '' }}">
-                    {{ food_emoji($category['categoryName']) }} {{ $category['categoryName'] }}
-                    <span class="opacity-75 fw-normal">{{ $category['foodCount'] }}</span>
+                   class="chip chip-cat {{ ($activeCategory['id'] ?? null) === $category['id'] ? 'active' : '' }}">
+                    <span class="chip-icon"><span class="mi">{{ food_icon($category['categoryName']) }}</span></span>
+                    <span class="chip-label">{{ $category['categoryName'] }}</span>
+                    <span class="chip-count">{{ $category['foodCount'] }}</span>
                 </a>
             @endforeach
         </div>

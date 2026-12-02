@@ -24,7 +24,7 @@
             <div class="col-lg-6">
                 <div class="d-flex flex-wrap gap-2 mb-3">
                     @if ($food['categoryName'])
-                        <a href="{{ route('menu.index', ['category' => $food['categoryId']]) }}" class="chip">{{ food_emoji($food['categoryName']) }} {{ $food['categoryName'] }}</a>
+                        <a href="{{ route('menu.index', ['category' => $food['categoryId']]) }}" class="chip"><span class="mi">{{ food_icon($food['categoryName']) }}</span> {{ $food['categoryName'] }}</a>
                     @endif
                     <span class="badge rounded-pill align-self-center {{ $food['availability'] ? 'text-bg-success' : 'text-bg-secondary' }} px-3 py-2">
                         <i class="bi {{ $food['availability'] ? 'bi-check-circle' : 'bi-slash-circle' }} me-1"></i>{{ $food['availability'] ? 'Available now' : 'Currently unavailable' }}

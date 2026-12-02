@@ -26,7 +26,7 @@
                     </div>
                 </div>
                 <div class="col-lg-6">
-                    @php($heroFoods = collect($popular)->values())
+                    @php($heroFoods = collect($popular)->sortBy(fn ($f) => in_array($f['categoryName'], ['Desserts', 'Beverages'], true) ? 1 : 0)->values())
                     <div class="hero-visual" aria-hidden="true">
                         <div class="hero-blob"></div>
                         @if ($heroFoods->isNotEmpty())
@@ -50,7 +50,7 @@
         <div class="container">
             <div class="d-flex justify-content-between align-items-end mb-4">
                 <div>
-                    <div class="eyebrow">Browse</div>
+                    
                     <h2 class="section-title">Food categories</h2>
                 </div>
                 <a href="{{ route('menu.index') }}" class="fw-semibold">Full menu <i class="bi bi-arrow-right"></i></a>
@@ -59,7 +59,7 @@
                 @foreach ($categories as $category)
                     <div class="col">
                         <a href="{{ route('menu.index', ['category' => $category['id']]) }}" class="category-tile">
-                            <span class="emoji">{{ food_emoji($category['categoryName']) }}</span>
+                            <span class="emoji"><span class="mi">{{ food_icon($category['categoryName']) }}</span></span>
                             <span class="fw-bold d-block">{{ $category['categoryName'] }}</span>
                             <small>{{ $category['foodCount'] }} {{ Str::plural('item', $category['foodCount']) }}</small>
                         </a>
@@ -73,7 +73,7 @@
     <section class="section pb-0">
         <div class="container">
             <div class="text-center mb-5">
-                <div class="eyebrow">Simple &amp; quick</div>
+                
                 <h2 class="section-title">How it works</h2>
                 <p class="text-muted mb-0">From craving to doorstep in three easy steps.</p>
             </div>
@@ -89,7 +89,7 @@
     <section class="section pb-0">
         <div class="container">
             <div class="mb-4">
-                <div class="eyebrow"><i class="bi bi-fire"></i> Customer favourites</div>
+                
                 <h2 class="section-title">Popular right now</h2>
                 <p class="text-muted mb-0">The dishes our customers order the most.</p>
             </div>
@@ -106,7 +106,7 @@
         <section class="section pb-0">
             <div class="container">
                 <div class="mb-4">
-                    <div class="eyebrow"><i class="bi bi-stars"></i> Chef's picks</div>
+                    
                     <h2 class="section-title">Featured food</h2>
                     <p class="text-muted mb-0">Hand-picked dishes worth trying today.</p>
                 </div>
@@ -148,8 +148,7 @@
                     <div class="eyebrow">About FoodHub</div>
                     <h2 class="section-title mb-3">Good food, made simple.</h2>
                     <p class="text-muted">FoodHub is an online food ordering system: browse the menu, fill your cart, check out with cash on delivery and follow your order from the kitchen to your door.</p>
-                    <p class="text-muted mb-0">Behind the scenes, every page you see talks to a <strong>SOAP web service</strong> that manages the menu, carts and orders in a MySQL database.
-                        <a href="{{ route('soap.console') }}">See it in action <i class="bi bi-arrow-right"></i></a></p>
+                    
                 </div>
                 <div class="col-lg-7">
                     <div class="row g-3">
