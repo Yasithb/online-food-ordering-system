@@ -9,7 +9,7 @@
         <name>Chicken Fried Rice</name>
         <description>Wok-fried basmati rice with tender chicken, egg, carrot, leeks and a dash of soy sauce.</description>
         <price>950.00</price>
-        <image>images/foods/chicken-fried-rice.svg</image>
+        <image>images/foods/chicken-fried-rice.jpg</image>
         <availability>true</availability>
         <totalSold>4</totalSold>
       </return>
