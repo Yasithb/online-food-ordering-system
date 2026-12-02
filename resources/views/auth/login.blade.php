@@ -40,7 +40,7 @@
 
                 @if (app()->environment('local'))
                     {{-- Development helper: only rendered when APP_ENV=local --}}
-                    <div class="demo-box p-3 mt-4">
+                    <!-- <div class="demo-box p-3 mt-4">
                         <div class="fw-bold mb-1"><i class="bi bi-tools me-1"></i>Demo accounts (development only)</div>
                         <div>Customer:
                             <button type="button" data-fill-login data-email="{{ config('foodhub.demo_customer.email') }}" data-password="{{ config('foodhub.demo_customer.password') }}">{{ config('foodhub.demo_customer.email') }}</button>
@@ -49,7 +49,7 @@
                             <button type="button" data-fill-login data-email="{{ config('foodhub.admin.email') }}" data-password="{{ config('foodhub.admin.password') }}">{{ config('foodhub.admin.email') }}</button>
                         </div>
                         <div class="text-muted mt-1">Click an account to fill in the form.</div>
-                    </div>
+                    </div> -->
                 @endif
             </div>
         </div>
