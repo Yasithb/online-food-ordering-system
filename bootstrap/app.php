@@ -25,6 +25,10 @@ return Application::configure(basePath: dirname(__DIR__))
             'customer' => EnsureUserIsCustomer::class,
         ]);
 
+        // Behind a tunnel / reverse proxy (localtunnel, ngrok, ...): honour X-Forwarded-Proto/Host
+        // so generated URLs are https and assets are not blocked as mixed content.
+        $middleware->trustProxies(at: '*');
+
         $middleware->redirectGuestsTo(fn () => route('login'));
         $middleware->redirectUsersTo(
             fn (Request $request) => $request->user()?->isAdmin() ? route('admin.dashboard') : route('home')
