@@ -26,9 +26,19 @@
                     </div>
                 </div>
                 <div class="col-lg-6">
-                    <div class="hero-plate" aria-hidden="true">
-                        <div class="plate">🍛</div>
-                        <span class="float">🍕</span><span class="float">🍔</span><span class="float">🥤</span><span class="float">🍰</span>
+                    @php($heroFoods = collect($popular)->values())
+                    <div class="hero-visual" aria-hidden="true">
+                        <div class="hero-blob"></div>
+                        @if ($heroFoods->isNotEmpty())
+                            <img class="hero-photo main" src="{{ food_image($heroFoods[0]['image']) }}" alt="">
+                            @if ($heroFoods->count() > 1)<img class="hero-photo second" src="{{ food_image($heroFoods[1]['image']) }}" alt="">@endif
+                            @if ($heroFoods->count() > 2)<img class="hero-photo third" src="{{ food_image($heroFoods[2]['image']) }}" alt="">@endif
+                        @endif
+                        <div class="hero-card hc-time"><span class="ico"><i class="bi bi-stopwatch-fill"></i></span><div><strong>~30 min</strong><small>Delivery time</small></div></div>
+                        <div class="hero-card hc-rating"><span class="ico star"><i class="bi bi-star-fill"></i></span><div><strong>4.8 / 5</strong><small>Loved by foodies</small></div></div>
+                        @if ($heroFoods->isNotEmpty())
+                            <div class="hero-card hc-dish"><strong>{{ $heroFoods[0]['name'] }}</strong><small>{{ money($heroFoods[0]['price']) }} · Most ordered</small></div>
+                        @endif
                     </div>
                 </div>
             </div>
@@ -55,6 +65,22 @@
                         </a>
                     </div>
                 @endforeach
+            </div>
+        </div>
+    </section>
+
+    {{-- How it works --}}
+    <section class="section pb-0">
+        <div class="container">
+            <div class="text-center mb-5">
+                <div class="eyebrow">Simple &amp; quick</div>
+                <h2 class="section-title">How it works</h2>
+                <p class="text-muted mb-0">From craving to doorstep in three easy steps.</p>
+            </div>
+            <div class="row g-4">
+                <div class="col-md-4"><div class="step-card"><span class="step-no">1</span><div class="icon"><i class="bi bi-search-heart"></i></div><h3 class="h5">Pick your favourites</h3><p class="text-muted mb-0">Browse the menu by category or search for the dish you are craving.</p></div></div>
+                <div class="col-md-4"><div class="step-card"><span class="step-no">2</span><div class="icon"><i class="bi bi-bag-check"></i></div><h3 class="h5">Place your order</h3><p class="text-muted mb-0">Add to cart, enter your delivery details and pay cash on delivery.</p></div></div>
+                <div class="col-md-4"><div class="step-card"><span class="step-no">3</span><div class="icon"><i class="bi bi-bicycle"></i></div><h3 class="h5">Enjoy it hot</h3><p class="text-muted mb-0">Follow your order from the kitchen to your door and dig in.</p></div></div>
             </div>
         </div>
     </section>
@@ -96,8 +122,26 @@
         </section>
     @endif
 
+    {{-- Call to action --}}
+    <section class="section pb-0">
+        <div class="container">
+            <div class="cta-banner">
+                <div class="row align-items-center g-4">
+                    <div class="col-lg-8">
+                        <h2>Hungry already?</h2>
+                        <p class="mb-0">Explore {{ $foodCount }}+ dishes and get your order on its way in minutes. Delivery is always free.</p>
+                    </div>
+                    <div class="col-lg-4 text-lg-end">
+                        <a href="{{ route('menu.index') }}" class="btn btn-light btn-lg px-4 fw-bold text-brand">Order now <i class="bi bi-arrow-right"></i></a>
+                        @guest<a href="{{ route('register') }}" class="btn btn-outline-light btn-lg px-4 ms-1">Sign up</a>@endguest
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
     {{-- About --}}
-    <section class="section pb-0" id="about">
+    <section class="section" id="about">
         <div class="container">
             <div class="row gy-4 align-items-center">
                 <div class="col-lg-5">
