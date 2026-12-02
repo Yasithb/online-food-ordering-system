@@ -134,8 +134,12 @@
             <div class="col-lg-3">
                 <h6>Web service</h6>
                 <ul class="list-unstyled small d-grid gap-2 mb-0">
-                    <li><a href="{{ route('soap.console') }}"><i class="bi bi-braces me-1"></i>SOAP console</a></li>
-                    <li><a href="{{ route('soap.wsdl', ['wsdl' => '']) }}" target="_blank" rel="noopener"><i class="bi bi-file-earmark-code me-1"></i>WSDL document</a></li>
+                    @auth
+                        @if (auth()->user()->isAdmin())
+                            <li><a href="{{ route('soap.console') }}"><i class="bi bi-braces me-1"></i>SOAP console</a></li>
+                            <li><a href="{{ route('soap.wsdl', ['wsdl' => '']) }}" target="_blank" rel="noopener"><i class="bi bi-file-earmark-code me-1"></i>WSDL document</a></li>
+                        @endif
+                    @endauth
                     <li><i class="bi bi-telephone me-1"></i>011 234 5678 · 10am - 10pm</li>
                 </ul>
             </div>
@@ -146,7 +150,6 @@
 </footer>
 
 @include('partials.feedback')
-@include('partials.soap-inspector')
 
 <script src="{{ asset('vendor/bootstrap/bootstrap.bundle.min.js') }}"></script>
 <script src="{{ asset('js/site.js') }}"></script>
