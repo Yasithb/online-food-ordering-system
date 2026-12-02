@@ -80,7 +80,7 @@ class MenuSeeder extends Seeder
                         'category_id' => $category->id,
                         'description' => $description,
                         'price' => $price,
-                        'image' => 'images/foods/'.Str::slug($name).'.svg',
+                        'image' => 'images/foods/'.Str::slug($name).'.jpg',
                         'availability' => $item[3] ?? true,
                         'deleted_at' => null,
                     ]
