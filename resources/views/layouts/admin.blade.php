@@ -33,7 +33,7 @@
         <span>Food<span>Hub</span> <small class="fw-normal opacity-50 fs-6">Admin</small></span>
     </a>
 
-    <nav class="flex-grow-1 overflow-auto pb-3">
+    <nav class="grow overflow-auto pb-3">
         <div class="section-label">Manage</div>
         @foreach ($adminNav as [$route, $pattern, $icon, $label])
             <a class="nav-link {{ request()->routeIs($pattern) ? 'active' : '' }}" href="{{ route($route) }}">
