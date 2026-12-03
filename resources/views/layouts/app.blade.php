@@ -140,7 +140,7 @@
                             <li><a href="{{ route('soap.wsdl', ['wsdl' => '']) }}" target="_blank" rel="noopener"><i class="bi bi-file-earmark-code me-1"></i>WSDL document</a></li>
                         @endif
                     @endauth
-                    <li><i class="bi bi-telephone me-1"></i>011 234 5678 · 10am - 10pm</li>
+                    <li><i class="bi bi-telephone me-1"></i><a href="tel:+94112345678">011 234 5678</a> · 10am - 10pm</li>
                 </ul>
             </div>
         </div>
