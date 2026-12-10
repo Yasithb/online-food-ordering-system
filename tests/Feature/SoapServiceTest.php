@@ -323,7 +323,13 @@ class SoapServiceTest extends TestCase
     {
         config(['soap.debug_panel' => true]);
 
+        // The inspector is an administrator tool: it was removed from the customer pages.
         $this->get("/menu/{$this->kottu->id}")
+            ->assertOk()
+            ->assertDontSee('SOAP activity for this page');
+
+        $this->actingAs($this->admin())
+            ->get("/admin/foods/{$this->kottu->id}/edit")
             ->assertOk()
             ->assertSee('SOAP activity for this page')
             ->assertSee('getFoodById')
